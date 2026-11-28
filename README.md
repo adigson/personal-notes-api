@@ -198,9 +198,3 @@ The server must remain running while the screenshot command executes. The genera
 5. Add the environment variable `MONGO_URI` with the Atlas connection string.
 6. Add `NODE_VERSION` if the selected Render runtime needs an explicit version.
 7. Deploy and verify the Render health/root URL and all API endpoints.
-
-[Visualizing MongoDB Atlas Data in Postman​](https://www.youtube.com/watch?v=6t-m1uYqtpI)
-[How to Validate Requests in Node JS (with Joi validator)](https://www.youtube.com/watch?v=_svzevhv4vg)
-[React Vs Express JS | JavaScript Tutorial For Beginners](https://www.youtube.com/watch?v=lNsnWkO9lZ8) (While this video compares React and Express rather than detailing app.js versus server.js refactoring, it provides a helpful foundational refresher on how an Express backend fits into a full-stack application.)
-[How to Create a Postman Collection (Step-by-Step)](https://www.youtube.com/watch?v=iDtugIxT6Os) (This video walks through creating a new Postman collection and organizing API requests inside it step by step.)
-[Why you NEED JSON Web Tokens (JWTs) to secure your API](https://www.youtube.com/watch?v=rpHJMcQVybI) (This video explains how JWT authentication works in APIs if you decide to add user login and protected routes in a later project or future version.)
