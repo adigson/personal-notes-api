@@ -1,14 +1,37 @@
 # Personal Knowledge Base / Notes API
 
-A REST API for a second-brain or personal note-taking application. It uses Node.js, Express, MongoDB Atlas and Mongoose and supports validated CRUD operations, pagination, sorting, text search and category filtering.
+A REST API for a second-brain or personal note-taking application. It uses Node.js, Express, MongoDB Atlas, Mongoose, and Joi within a modular MVC structure, supporting validated CRUD operations, pagination, sorting, text search, and category filtering.
 
 ## Technology
 
 - Node.js and Express
 - MongoDB Atlas and Mongoose
-- dotenv
-- Joi request validation
+- dotenv and Joi request validation
 - Render deployment
+
+## Project Structure
+
+```
+personal-notes-api/
+├── config/
+│   ├── db.js
+│   └── env.js
+├── controllers/
+│   └── noteController.js
+├── middleware/
+│   ├── errorHandler.js
+│   └── validateNote.js
+├── models/
+│   └── Note.js
+├── routes/
+│   └── noteRoutes.js
+├── app.js          <-- Configures Express, middleware, routes, 404 & errorHandler; exports `app`
+├── server.js       <-- Sets DNS servers, loads config/env, connects DB, and starts app.listen(...)
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
 
 ## Local setup
 
@@ -22,8 +45,9 @@ A REST API for a second-brain or personal note-taking application. It uses Node.
 3. Create a `.env` file:
 
    ```env
-   PORT=5000
-   MONGO_URI=my_mongodb_connection_string
+  NODE_ENV=development
+PORT=5000
+MONGODB_URI=your_mongodb_atlas_connection_string
    ```
 
 4. Start the API:
