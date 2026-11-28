@@ -1,14 +1,37 @@
 # Personal Knowledge Base / Notes API
 
-A REST API for a second-brain or personal note-taking application. It uses Node.js, Express, MongoDB Atlas and Mongoose and supports validated CRUD operations, pagination, sorting, text search and category filtering.
+A REST API for a second-brain or personal note-taking application. It uses Node.js, Express, MongoDB Atlas, Mongoose, and Joi within a modular MVC structure, supporting validated CRUD operations, pagination, sorting, text search, and category filtering.
 
 ## Technology
 
 - Node.js and Express
 - MongoDB Atlas and Mongoose
-- dotenv
-- Joi request validation
+- dotenv and Joi request validation
 - Render deployment
+
+## Project Structure
+
+```
+personal-notes-api/
+├── config/
+│   ├── db.js
+│   └── env.js
+├── controllers/
+│   └── noteController.js
+├── middleware/
+│   ├── errorHandler.js
+│   └── validateNote.js
+├── models/
+│   └── Note.js
+├── routes/
+│   └── noteRoutes.js
+├── app.js          <-- Configures Express, middleware, routes, 404 & errorHandler; exports `app`
+├── server.js       <-- Sets DNS servers, loads config/env, connects DB, and starts app.listen(...)
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
 
 ## Local setup
 
@@ -22,8 +45,9 @@ A REST API for a second-brain or personal note-taking application. It uses Node.
 3. Create a `.env` file:
 
    ```env
-   PORT=5000
-   MONGO_URI=my_mongodb_connection_string
+  NODE_ENV=development
+PORT=5000
+MONGODB_URI=your_mongodb_atlas_connection_string
    ```
 
 4. Start the API:
@@ -174,3 +198,9 @@ The server must remain running while the screenshot command executes. The genera
 5. Add the environment variable `MONGO_URI` with the Atlas connection string.
 6. Add `NODE_VERSION` if the selected Render runtime needs an explicit version.
 7. Deploy and verify the Render health/root URL and all API endpoints.
+
+[Visualizing MongoDB Atlas Data in Postman​](https://www.youtube.com/watch?v=6t-m1uYqtpI)
+[How to Validate Requests in Node JS (with Joi validator)](https://www.youtube.com/watch?v=_svzevhv4vg)
+[React Vs Express JS | JavaScript Tutorial For Beginners](https://www.youtube.com/watch?v=lNsnWkO9lZ8) (While this video compares React and Express rather than detailing app.js versus server.js refactoring, it provides a helpful foundational refresher on how an Express backend fits into a full-stack application.)
+[How to Create a Postman Collection (Step-by-Step)](https://www.youtube.com/watch?v=iDtugIxT6Os) (This video walks through creating a new Postman collection and organizing API requests inside it step by step.)
+[Why you NEED JSON Web Tokens (JWTs) to secure your API](https://www.youtube.com/watch?v=rpHJMcQVybI) (This video explains how JWT authentication works in APIs if you decide to add user login and protected routes in a later project or future version.)
